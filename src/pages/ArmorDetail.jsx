@@ -14,6 +14,27 @@ export default function ArmorDetail({ armor }) {
           <img src={armor.image} alt={`Sprite de la armadura ${armor.armor}`} />
           <figcaption>Sprite de Terraria</figcaption>
         </figure>
+        {armor.accessoryGroups && (
+          <section className="accessory-section" aria-labelledby="accessory-title">
+            <header className="accessory-heading">
+              <h2 id="accessory-title">Accesorios recomendados · Endgame</h2>
+            </header>
+            <div className="accessory-groups">
+              {armor.accessoryGroups.map((group) => (
+                <section className="accessory-group" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <div className="accessory-name-list">
+                    {group.items.map((item) => (
+                      <a className="accessory-name" href={item.wikiUrl} key={item.name} target="_blank" rel="noreferrer">
+                        {item.name}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
       <Footer />
     </>

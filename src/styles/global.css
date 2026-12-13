@@ -94,3 +94,16 @@
   .recipe-children::before,.recipe-branch::after{display:none}
   .recipe-children::after{top:-22px;height:22px}
 }
+.accessory-section{margin-top:42px}
+.accessory-heading{margin-bottom:20px}
+.accessory-heading h2{margin:0;color:#f0ecf5;font-size:1.35rem;letter-spacing:-.03em}
+.accessory-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.accessory-group{padding:16px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.accessory-group h3,.equipment-accessory-group h4{margin:0 0 12px;color:#cbb6ec;font-size:.92rem}
+.equipment-accessory-group{margin-top:14px}
+.equipment-accessory-group h4{margin-bottom:8px;font-size:.78rem}
+.accessory-name-list{display:flex;flex-wrap:wrap;gap:8px}
+.accessory-name{display:inline-flex;align-items:center;min-height:34px;padding:7px 10px;border:1px solid #393244;border-radius:5px;background:#191620;color:#eeeaf5;font-size:.76rem;line-height:1.25;text-decoration:none}
+.accessory-name:hover,.accessory-name:focus-visible{border-color:#8065a1;background:#211b2b;color:#f5efff;outline:none}
+@media(min-width:621px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.equipment-card:last-child{grid-column:1/-1;display:flex;align-items:center;gap:12px}.equipment-card:last-child p{margin:0}}
+@media(max-width:620px){.accessory-groups{grid-template-columns:1fr}.accessory-group{padding:14px}}

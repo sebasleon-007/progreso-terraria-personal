@@ -85,11 +85,17 @@ const meleeAccessories = [
   },
 ];
 
+const equipmentAccessories = Array.from(
+  new Map(
+    [meleeAccessories, rangedAccessories, summonerAccessories]
+      .flatMap((groups) => groups.flatMap((group) => group.items))
+      .map((item) => [item.name, item]),
+  ).values(),
+);
+
 export const character = {
   equipment: [
-    { label: "Accesorios Melee", groups: meleeAccessories },
-    { label: "Accesorios Ranged", groups: rangedAccessories },
-    { label: "Accesorios Summoner", groups: summonerAccessories },
+    { label: "Accesorios", items: equipmentAccessories },
     { label: "Armas", value: "Pendiente" },
   ],
   classes: [

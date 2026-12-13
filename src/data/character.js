@@ -3,6 +3,11 @@ const accessory = (name, wikiTitle = name.replaceAll(" ", "_")) => ({
   wikiUrl: `https://terraria.wiki.gg/wiki/${encodeURIComponent(wikiTitle)}`,
 });
 
+const weapon = (name, wikiTitle = name.replaceAll(" ", "_")) => ({
+  name,
+  wikiUrl: `https://terraria.wiki.gg/wiki/${encodeURIComponent(wikiTitle)}`,
+});
+
 const rangedAccessories = [
   {
     title: "Otros accesorios de clase",
@@ -85,6 +90,75 @@ const meleeAccessories = [
   },
 ];
 
+const meleeWeapons = [
+  {
+    title: "Mejores",
+    items: [
+      weapon("Zenith"),
+      weapon("True Copper Shortsword"),
+      weapon("Vampire Knives"),
+    ],
+  },
+  {
+    title: "Buenas opciones",
+    items: [
+      weapon("Meowmere"),
+      weapon("Star Wrath"),
+      weapon("Terrarian"),
+      weapon("Solar Eruption"),
+    ],
+  },
+];
+
+const rangedWeapons = [
+  {
+    title: "Mejores",
+    items: [
+      weapon("S.D.M.G.", "S.D.M.G."),
+      weapon("Phantasm"),
+      weapon("Celebration Mk2", "Celebration_Mk2"),
+    ],
+  },
+  {
+    title: "Buenas opciones",
+    items: [
+      weapon("Vortex Beater"),
+      weapon("Snowman Cannon"),
+      weapon("Eventide"),
+    ],
+  },
+];
+
+const summonerWeapons = [
+  {
+    title: "Invocaciones · Mejores",
+    items: [
+      weapon("Stardust Dragon Staff"),
+      weapon("Terraprisma"),
+      weapon("Stardust Cell Staff"),
+    ],
+  },
+  {
+    title: "Látigos · Mejor",
+    items: [weapon("Possession")],
+  },
+  {
+    title: "Látigos · Buenas opciones",
+    items: [
+      weapon("Constellation"),
+      weapon("Dark Harvest"),
+      weapon("Firecracker"),
+    ],
+  },
+  {
+    title: "Centinelas · Mejores",
+    items: [
+      weapon("Lunar Portal Staff"),
+      weapon("Rainbow Crystal Staff"),
+    ],
+  },
+];
+
 const equipmentAccessories = Array.from(
   new Map(
     [meleeAccessories, rangedAccessories, summonerAccessories]
@@ -93,14 +167,22 @@ const equipmentAccessories = Array.from(
   ).values(),
 );
 
+const equipmentWeapons = Array.from(
+  new Map(
+    [meleeWeapons, rangedWeapons, summonerWeapons]
+      .flatMap((groups) => groups.flatMap((group) => group.items))
+      .map((item) => [item.name, item]),
+  ).values(),
+);
+
 export const character = {
   equipment: [
     { label: "Accesorios", items: equipmentAccessories },
-    { label: "Armas", value: "Pendiente" },
+    { label: "Armas", items: equipmentWeapons },
   ],
   classes: [
-    { name: "Melee", slug: "melee", armor: "Solar Flare", image: `${import.meta.env.BASE_URL}images/armor/solar-flare.png`, accessoryGroups: meleeAccessories },
-    { name: "Ranged", slug: "ranged", armor: "Vortex", image: `${import.meta.env.BASE_URL}images/armor/vortex.png`, accessoryGroups: rangedAccessories },
-    { name: "Summoner", slug: "summoner", armor: "Stardust", image: `${import.meta.env.BASE_URL}images/armor/stardust.png`, accessoryGroups: summonerAccessories },
+    { name: "Melee", slug: "melee", armor: "Solar Flare", image: `${import.meta.env.BASE_URL}images/armor/solar-flare.png`, accessoryGroups: meleeAccessories, weaponGroups: meleeWeapons },
+    { name: "Ranged", slug: "ranged", armor: "Vortex", image: `${import.meta.env.BASE_URL}images/armor/vortex.png`, accessoryGroups: rangedAccessories, weaponGroups: rangedWeapons },
+    { name: "Summoner", slug: "summoner", armor: "Stardust", image: `${import.meta.env.BASE_URL}images/armor/stardust.png`, accessoryGroups: summonerAccessories, weaponGroups: summonerWeapons },
   ],
 };

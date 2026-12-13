@@ -105,3 +105,10 @@
 .accessory-name:hover,.accessory-name:focus-visible{border-color:#8065a1;background:#211b2b;color:#f5efff;outline:none}
 @media(min-width:621px){.equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.accessory-groups{grid-template-columns:1fr}.accessory-group{padding:14px}}
+.weapon-section{margin-top:42px}
+.weapon-heading{margin-bottom:20px}
+.weapon-heading h2{margin:0;color:#f0ecf5;font-size:1.35rem;letter-spacing:-.03em}
+.weapon-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.weapon-group{padding:16px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}
+.weapon-group h3{margin:0 0 12px;color:#cbb6ec;font-size:.92rem}
+@media(max-width:620px){.weapon-groups{grid-template-columns:1fr}.weapon-group{padding:14px}}
